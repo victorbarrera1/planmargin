@@ -56,7 +56,9 @@ Margin per user (after model costs, payment fees and infra)
 
 What to look at
   ! plan 'pro' loses money on a user who uses every limit (-19% margin)
+  ! plan 'business' is below your 70% target for a user at the limit (1%)
   → pro: to keep 70% at the limit, charge $39.45 or lower the limit to scan 30, chat 60
+  → business: to keep 70% at the limit, charge $104.45 or lower the limit to scan 107, chat 536
 
 Totals
   monthly costs     $25.00 fixed + $32.90 for 300 free users
