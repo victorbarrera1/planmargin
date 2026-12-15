@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-15
+
 ### Added
 
 - `planmargin check`: margin per plan for light, typical and heavy users and for a user at every limit, after model, tool, retry, payment and infrastructure costs.
@@ -14,3 +16,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - `planmargin prices` and `planmargin cost`.
 - Bundled prices for Anthropic, OpenAI and Google models, web search tools and Stripe, each with its source and date.
 - `planmargin init` with a commented example plan, plus example usage logs.
+
+[Unreleased]: https://github.com/victorbarrera1/planmargin/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/victorbarrera1/planmargin/releases/tag/v0.1.0
