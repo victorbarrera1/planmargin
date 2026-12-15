@@ -50,6 +50,21 @@ def test_bad_date_is_rejected():
         prices.parse_pricebook({"models": {"a": {"input": 1, "output": 1, "as_of": "yesterday"}}})
 
 
+@pytest.mark.parametrize(
+    "data, where",
+    [
+        ({"models": 3}, "models"),
+        ({"models": {"a": 3}}, "models.a"),
+        ({"models": {"a": {"input": 1, "output": 1, "long_context": 5}}}, "models.a.long_context"),
+        ({"tools": {"search": 0.01}}, "tools.search"),
+        ({"payments": {"card": 2.9}}, "payments.card"),
+    ],
+)
+def test_entry_that_is_not_a_table_is_a_clear_error(data, where):
+    with pytest.raises(PlanMarginError, match=rf"{where}: expected a table"):
+        prices.parse_pricebook(data)
+
+
 def test_user_file_overrides_bundled(tmp_path):
     extra = tmp_path / "p.toml"
     extra.write_text(
