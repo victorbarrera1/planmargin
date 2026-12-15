@@ -9,6 +9,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - A prices file whose `models`, `tools` or `payments` entry is not a table now stops with a clear error (exit 2) instead of a Python traceback.
 - The build now asks for setuptools 77 or newer; older versions reject the SPDX `license = "MIT"` field when building without isolation.
+- The starter plan from `planmargin init` now names the payment processors you can pick, and says that `infra_per_user` is counted for free users too, as the numbers already did.
 
 ## [0.1.0] - 2026-12-15
 

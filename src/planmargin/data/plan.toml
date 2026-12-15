@@ -12,9 +12,9 @@ prices = []            # extra prices files, e.g. ["my-prices.toml"]
 [app]
 name = "Snap & Price"
 target_margin = 70     # percent you want to keep after variable costs
-payment = "stripe-us-billing"   # see: planmargin prices --help
+payment = "stripe-us-billing"   # or "stripe-us", or "none"; add others with prices = [...]
 fixed_monthly = 25     # hosting, database, domain, email... per month
-infra_per_user = 0.05  # storage, bandwidth... per paying user per month
+infra_per_user = 0.05  # storage, bandwidth... per user per month (free users too)
 free_users = 300       # people on the free plan
 paying_users = 60      # optional: to project monthly profit
 

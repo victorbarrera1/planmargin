@@ -56,7 +56,9 @@ Margin per user (after model costs, payment fees and infra)
 
 What to look at
   ! plan 'pro' loses money on a user who uses every limit (-19% margin)
+  ! plan 'business' is below your 70% target for a user at the limit (1%)
   → pro: to keep 70% at the limit, charge $39.45 or lower the limit to scan 30, chat 60
+  → business: to keep 70% at the limit, charge $104.45 or lower the limit to scan 107, chat 536
 
 Totals
   monthly costs     $25.00 fixed + $32.90 for 300 free users
@@ -69,6 +71,8 @@ Totals
 ```bash
 planmargin logs usage.jsonl --plan plan.toml
 ```
+
+No logs yet? Try it with the sample month in [`examples/usage.jsonl`](examples/usage.jsonl) from a clone of this repo: `planmargin logs examples/usage.jsonl --plan plan.toml`.
 
 ```text
 Where the money goes
@@ -92,7 +96,7 @@ Users who cost more than they pay (1)
 | `planmargin prices [filter]` | The bundled prices, their sources (`--sources`) and their age (`--stale-days 60`, `--strict` to fail on old ones). |
 | `planmargin cost --model M --input N --output N` | Cost of a single action, with `--cached`, `--cache-write`, `--tool NAME=COUNT`, `--calls` and `--per-month`. |
 
-Every command takes `--prices my-prices.toml` (repeatable) to add or override prices, and `--color auto|always|never`. `check` and `logs` take `--format text|markdown|json`.
+Every command except `init` takes `--prices my-prices.toml` (repeatable) to add or override prices, and `--color auto|always|never`. `check` and `logs` take `--format text|markdown|json`.
 
 Exit codes: `0` fine, `1` a gate failed (`--fail-under`, `--fail-on-loss`, `--strict`), `2` bad input or a model with no price.
 
@@ -126,7 +130,7 @@ name = "Snap & Price"
 target_margin = 70          # percent to keep after variable costs
 payment = "stripe-us-billing"
 fixed_monthly = 25          # hosting, database, email...
-infra_per_user = 0.05       # per paying user per month
+infra_per_user = 0.05       # per user per month, free users too
 free_users = 300
 paying_users = 60           # optional, to project profit
 
@@ -167,7 +171,7 @@ Without `[[segments]]`, planmargin assumes half your users are light (20% of lim
 | Gemini | `usageMetadata.promptTokenCount`, `cachedContentTokenCount`, `candidatesTokenCount` + `thoughtsTokenCount` |
 | Plain / CSV | `user`, `model`, `input`, `cached_input`, `cache_write`, `output`, `tool:NAME` columns |
 
-Add `user` (or `user_id`, `customer`), `plan` and a timestamp (`timestamp`, `created`, `ts`) to each record. Calls to a model with no price are listed and make the command exit `2`, so they never vanish from the total; `--allow-unpriced` lets it finish anyway.
+Add `user` (or `user_id`, `customer`), `plan` and a timestamp (`timestamp`, `created`, `ts`) to each record. Tool calls the usage object doesn't report go in a `tools` object, e.g. `"tools": {"openai-web-search": 2}`. Calls to a model with no price are listed and make the command exit `2`, so they never vanish from the total; `--allow-unpriced` lets it finish anyway.
 
 ## Prices
 
