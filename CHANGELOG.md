@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Fixed
+
+- A prices file whose `models`, `tools` or `payments` entry is not a table now stops with a clear error (exit 2) instead of a Python traceback.
+
 ## [0.1.0] - 2026-12-15
 
 ### Added
