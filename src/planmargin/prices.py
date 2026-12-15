@@ -158,6 +158,14 @@ def _date(where: str, value: Any) -> dt.date | None:
         raise PlanMarginError(f"{where}: 'as_of' must look like 2026-12-15, got {value!r}") from None
 
 
+def _section(where: str, value: Any) -> dict[str, Any]:
+    if value is None:
+        return {}
+    if not isinstance(value, dict):
+        raise PlanMarginError(f"{where}: expected a table")
+    return value
+
+
 def _rates(where: str, data: dict[str, Any]) -> TokenRates:
     return TokenRates(
         input=_number(where, data, "input"),  # type: ignore[arg-type]
@@ -169,14 +177,14 @@ def _rates(where: str, data: dict[str, Any]) -> TokenRates:
 
 def parse_pricebook(data: dict[str, Any], origin: str = "prices") -> PriceBook:
     book = PriceBook()
-    for name, entry in (data.get("models") or {}).items():
+    for name, entry in _section(f"{origin}: models", data.get("models")).items():
         where = f"{origin}: models.{name}"
-        if not isinstance(entry, dict):
-            raise PlanMarginError(f"{where}: expected a table")
+        entry = _section(where, entry)
         long = entry.get("long_context")
         long_rates = None
         threshold = None
         if long is not None:
+            long = _section(f"{where}.long_context", long)
             long_rates = _rates(f"{where}.long_context", long)
             threshold_value = _number(f"{where}.long_context", long, "threshold")
             threshold = int(threshold_value or 0)
@@ -189,8 +197,9 @@ def parse_pricebook(data: dict[str, Any], origin: str = "prices") -> PriceBook:
             long_context_threshold=threshold,
             long_context=long_rates,
         )
-    for name, entry in (data.get("tools") or {}).items():
+    for name, entry in _section(f"{origin}: tools", data.get("tools")).items():
         where = f"{origin}: tools.{name}"
+        entry = _section(where, entry)
         book.tools[name] = ToolPrice(
             name=name,
             per_call=_number(where, entry, "per_call"),  # type: ignore[arg-type]
@@ -198,8 +207,9 @@ def parse_pricebook(data: dict[str, Any], origin: str = "prices") -> PriceBook:
             source=str(entry.get("source", "")),
             as_of=_date(where, entry.get("as_of")),
         )
-    for name, entry in (data.get("payments") or {}).items():
+    for name, entry in _section(f"{origin}: payments", data.get("payments")).items():
         where = f"{origin}: payments.{name}"
+        entry = _section(where, entry)
         book.payments[name] = PaymentFee(
             name=name,
             percent=_number(where, entry, "percent"),  # type: ignore[arg-type]
