@@ -171,7 +171,7 @@ Without `[[segments]]`, planmargin assumes half your users are light (20% of lim
 | Gemini | `usageMetadata.promptTokenCount`, `cachedContentTokenCount`, `candidatesTokenCount` + `thoughtsTokenCount` |
 | Plain / CSV | `user`, `model`, `input`, `cached_input`, `cache_write`, `output`, `tool:NAME` columns |
 
-Add `user` (or `user_id`, `customer`), `plan` and a timestamp (`timestamp`, `created`, `ts`) to each record. Calls to a model with no price are listed and make the command exit `2`, so they never vanish from the total; `--allow-unpriced` lets it finish anyway.
+Add `user` (or `user_id`, `customer`), `plan` and a timestamp (`timestamp`, `created`, `ts`) to each record. Tool calls the usage object doesn't report go in a `tools` object, e.g. `"tools": {"openai-web-search": 2}`. Calls to a model with no price are listed and make the command exit `2`, so they never vanish from the total; `--allow-unpriced` lets it finish anyway.
 
 ## Prices
 
