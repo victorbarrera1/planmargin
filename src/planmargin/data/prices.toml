@@ -1,0 +1,176 @@
+# Bundled price table for planmargin.
+#
+# All token prices are USD per 1 million tokens, standard (non-batch) tier.
+# Every entry says where the number came from and on what day it was read.
+# Prices change often: run `planmargin prices --stale-days 60` to see entries
+# that need a fresh look, and pass `--prices your-file.toml` to override any
+# of them without waiting for a release.
+#
+# Fields:
+#   provider      who bills you
+#   input         price for uncached input tokens
+#   cached_input  price for input tokens read from the prompt cache
+#   cache_write   price for input tokens written to the cache (if billed apart)
+#   output        price for output tokens (includes reasoning/thinking tokens)
+#   source        page the price was read from
+#   as_of         day the page was read (YYYY-MM-DD)
+#   [models.X.long_context]  optional higher prices once a single call's
+#                 input reaches `threshold` tokens
+
+# --- Anthropic ---------------------------------------------------------------
+
+[models."claude-fable-5-2"]
+provider = "anthropic"
+input = 8.00
+cached_input = 0.20
+cache_write = 10.00
+output = 40.00
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+as_of = "2026-12-15"
+
+[models."claude-opus-5-5"]
+provider = "anthropic"
+input = 4.00
+cached_input = 0.20
+cache_write = 5.00
+output = 20.00
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+as_of = "2026-12-15"
+
+[models."claude-sonnet-5-5"]
+provider = "anthropic"
+input = 2.00
+cached_input = 0.10
+cache_write = 2.50
+output = 10.00
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+as_of = "2026-12-15"
+
+[models."claude-haiku-5-5"]
+provider = "anthropic"
+input = 0.10
+cached_input = 0.01
+cache_write = 0.125
+output = 0.50
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+as_of = "2026-12-15"
+
+[models."claude-haiku-5-5".long_context]
+threshold = 100000
+input = 0.50
+cached_input = 0.05
+cache_write = 0.625
+output = 2.50
+
+# --- OpenAI ------------------------------------------------------------------
+
+[models."gpt-6.3-astra"]
+provider = "openai"
+input = 8.00
+cached_input = 0.40
+output = 40.00
+source = "https://developers.openai.com/api/docs/pricing"
+as_of = "2026-12-15"
+
+[models."gpt-6.2-sol"]
+provider = "openai"
+input = 2.00
+cached_input = 0.10
+output = 10.00
+source = "https://developers.openai.com/api/docs/pricing"
+as_of = "2026-12-15"
+
+[models."gpt-6.1-terra"]
+provider = "openai"
+input = 1.00
+cached_input = 0.05
+output = 5.00
+source = "https://developers.openai.com/api/docs/pricing"
+as_of = "2026-12-15"
+
+[models."gpt-6-luna"]
+provider = "openai"
+input = 0.10
+cached_input = 0.01
+output = 0.50
+source = "https://developers.openai.com/api/docs/pricing"
+as_of = "2026-12-15"
+
+# --- Google ------------------------------------------------------------------
+# Prices below are for prompts up to 200k tokens. Context-cache storage
+# (billed per hour) is not modeled.
+
+[models."gemini-3.5-flash"]
+provider = "google"
+input = 1.50
+cached_input = 0.15
+output = 9.00
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+as_of = "2026-12-15"
+
+[models."gemini-3.1-pro-preview"]
+provider = "google"
+input = 2.00
+cached_input = 0.20
+output = 12.00
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+as_of = "2026-12-15"
+
+[models."gemini-3.1-flash-lite"]
+provider = "google"
+input = 0.25
+cached_input = 0.025
+output = 1.50
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+as_of = "2026-12-15"
+
+[models."gemini-2.5-flash"]
+provider = "google"
+input = 0.30
+cached_input = 0.03
+output = 2.50
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+as_of = "2026-12-15"
+
+# --- Server-side tools (USD per single call) ---------------------------------
+
+[tools.anthropic-web-search]
+per_call = 0.010
+note = "$10 per 1,000 searches, plus the search results billed as input tokens"
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+as_of = "2026-12-15"
+
+[tools.openai-web-search]
+per_call = 0.010
+note = "$10 per 1,000 calls, plus search content tokens at model rates"
+source = "https://developers.openai.com/api/docs/pricing"
+as_of = "2026-12-15"
+
+[tools.google-search-grounding]
+per_call = 0.014
+note = "$14 per 1,000 queries after the monthly free allowance (not modeled)"
+source = "https://ai.google.dev/gemini-api/docs/pricing"
+as_of = "2026-12-15"
+
+# --- Payment processors ------------------------------------------------------
+
+[payments.stripe-us]
+percent = 2.9
+fixed = 0.30
+note = "Domestic US cards"
+source = "https://stripe.com/pricing"
+as_of = "2026-12-15"
+
+[payments.stripe-us-billing]
+percent = 3.6
+fixed = 0.30
+note = "Domestic US cards (2.9% + $0.30) plus Stripe Billing (0.7%)"
+source = "https://stripe.com/pricing"
+as_of = "2026-12-15"
+
+[payments.none]
+percent = 0.0
+fixed = 0.0
+note = "No processor fee (use for tests or invoiced customers)"
+source = ""
+as_of = "2026-12-15"

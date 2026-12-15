@@ -1,0 +1,76 @@
+# planmargin plan file
+#
+# Describe your app the way you think about it, then run:
+#   planmargin check plan.toml
+#
+# Token counts are per action (what one click of your user triggers).
+# Take them from your provider's usage numbers if you have them; guesses
+# are fine for a first pass.
+
+prices = []            # extra prices files, e.g. ["my-prices.toml"]
+
+[app]
+name = "Snap & Price"
+target_margin = 70     # percent you want to keep after variable costs
+payment = "stripe-us-billing"   # see: planmargin prices --help
+fixed_monthly = 25     # hosting, database, domain, email... per month
+infra_per_user = 0.05  # storage, bandwidth... per paying user per month
+free_users = 300       # people on the free plan
+paying_users = 60      # optional: to project monthly profit
+
+# --- What one action costs ---------------------------------------------------
+
+[features.scan]
+description = "Price an item from a photo, checking the web"
+retry_rate = 0.05      # 5% of calls are repeated after an error or bad answer
+
+[[features.scan.calls]]
+model = "claude-sonnet-5-5"
+input = 18000          # photo + question + ~15k tokens of search results
+cached_input = 3000    # system prompt read from the prompt cache
+output = 700
+tools = { anthropic-web-search = 2 }
+
+[features.chat]
+description = "Follow-up question about a scan"
+
+[[features.chat.calls]]
+model = "claude-haiku-5-5"
+input = 1500
+cached_input = 2000
+output = 300
+
+# --- What you sell ----------------------------------------------------------
+
+[plans.free]
+price = 0
+limits = { scan = 3, chat = 20 }
+
+[plans.pro]
+price = 9
+limits = { scan = 150, chat = 300 }
+share = 0.8            # share of paying users on this plan
+
+[plans.business]
+price = 29
+limits = { scan = 400, chat = 2000 }
+share = 0.2
+
+# --- How much people really use ---------------------------------------------
+# usage = share of each limit a user spends in a month (1.0 = all of it).
+# Use actions = { scan = 40 } instead for fixed numbers.
+
+[[segments]]
+name = "light"
+share = 0.50
+usage = 0.10
+
+[[segments]]
+name = "typical"
+share = 0.35
+usage = 0.30
+
+[[segments]]
+name = "heavy"
+share = 0.15
+usage = 0.90
