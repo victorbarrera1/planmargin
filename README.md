@@ -96,7 +96,7 @@ Users who cost more than they pay (1)
 | `planmargin prices [filter]` | The bundled prices, their sources (`--sources`) and their age (`--stale-days 60`, `--strict` to fail on old ones). |
 | `planmargin cost --model M --input N --output N` | Cost of a single action, with `--cached`, `--cache-write`, `--tool NAME=COUNT`, `--calls` and `--per-month`. |
 
-Every command takes `--prices my-prices.toml` (repeatable) to add or override prices, and `--color auto|always|never`. `check` and `logs` take `--format text|markdown|json`.
+Every command except `init` takes `--prices my-prices.toml` (repeatable) to add or override prices, and `--color auto|always|never`. `check` and `logs` take `--format text|markdown|json`.
 
 Exit codes: `0` fine, `1` a gate failed (`--fail-under`, `--fail-on-loss`, `--strict`), `2` bad input or a model with no price.
 
