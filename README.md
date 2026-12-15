@@ -72,6 +72,8 @@ Totals
 planmargin logs usage.jsonl --plan plan.toml
 ```
 
+No logs yet? Try it with the sample month in [`examples/usage.jsonl`](examples/usage.jsonl) from a clone of this repo: `planmargin logs examples/usage.jsonl --plan plan.toml`.
+
 ```text
 Where the money goes
   part             cost  share
