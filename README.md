@@ -126,7 +126,7 @@ name = "Snap & Price"
 target_margin = 70          # percent to keep after variable costs
 payment = "stripe-us-billing"
 fixed_monthly = 25          # hosting, database, email...
-infra_per_user = 0.05       # per paying user per month
+infra_per_user = 0.05       # per user per month, free users too
 free_users = 300
 paying_users = 60           # optional, to project profit
 
